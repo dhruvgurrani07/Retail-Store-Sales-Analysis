@@ -1,12 +1,19 @@
+
 /*
+=========================================================
 SECTION 03: CATEGORY AND SUB-CATEGORY PERFORMANCE
-Business questions:
+
+Business Questions:
   - Which category generates the highest sales?
   - Which category generates the highest profit?
   - Which sub-categories are underperforming?
+
+Table: Order Details
+=========================================================
 */
 
--- 1. Category-wise sales, profit, quantity and margin
+-- 1. CATEGORY-WISE SALES, PROFIT, QUANTITY AND MARGIN
+
 SELECT
     Category,
     SUM(Amount) AS total_sales,
@@ -16,11 +23,13 @@ SELECT
         100.0 * SUM(Profit) / NULLIF(SUM(Amount), 0),
         2
     ) AS profit_margin_pct
-FROM orders
+FROM "Order Details"
 GROUP BY Category
 ORDER BY total_sales DESC;
 
--- 2. Sub-category performance
+
+-- 2. SUB-CATEGORY PERFORMANCE
+
 SELECT
     Category,
     "Sub-Category",
@@ -31,17 +40,19 @@ SELECT
         100.0 * SUM(Profit) / NULLIF(SUM(Amount), 0),
         2
     ) AS profit_margin_pct
-FROM orders
+FROM "Order Details"
 GROUP BY Category, "Sub-Category"
 ORDER BY total_profit DESC;
 
--- 3. Loss-making sub-categories
+
+-- 3. LOSS-MAKING SUB-CATEGORIES
+
 SELECT
     Category,
     "Sub-Category",
     SUM(Amount) AS total_sales,
     SUM(Profit) AS total_profit
-FROM orders
+FROM "Order Details"
 GROUP BY Category, "Sub-Category"
 HAVING SUM(Profit) < 0
 ORDER BY total_profit ASC;
